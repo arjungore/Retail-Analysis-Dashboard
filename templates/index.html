@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Analysis Dashboard - DMBI Project</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Enhanced Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text fw-bold" href="#">
+                <i class="fas fa-chart-line me-2"></i>
+                Retail Analysis Dashboard
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#eda">Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ml">ML Models</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="navbar-text ms-3">
+                            <i class="fas fa-brain me-1"></i>
+                            DMBI Project
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Comprehensive Retail Data Analysis
+                    </h1>
+                    <p class="lead text-white-50 mb-4">
+                        Advanced analytics using Machine Learning techniques including Classification, 
+                        Clustering, and Association Rule Mining on retail transaction data.
+                    </p>
+                    <button id="runAnalysisBtn" class="btn btn-success btn-lg glow hover-lift">
+                        <i class="fas fa-play me-2"></i>
+                        <span>Run Analysis</span>
+                    </button>
+                    <div class="mt-4">
+                        <small class="text-white-50">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Advanced ML algorithms • Real-time processing • Interactive results
+                        </small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center">
+                        <i class="fas fa-database display-1 text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="text-center py-5" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3">Running analysis... Please wait</p>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultsContainer" style="display: none;">
+        <!-- Enhanced Data Overview -->
+        <section id="overview" class="py-5" style="padding-top: 100px !important;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="gradient-text fw-bold">
+                        <i class="fas fa-database me-3"></i>
+                        Dataset Overview
+                    </h2>
+                    <p class="lead text-muted">Comprehensive insights from your retail data</p>
+                    <div class="mx-auto" style="width: 100px; height: 3px; background: var(--primary-gradient); border-radius: 2px;"></div>
+                </div>
+                <div id="dataOverview" class="row g-4">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Exploratory Data Analysis -->
+        <section id="eda" class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="gradient-text fw-bold">
+                        <i class="fas fa-chart-line me-3"></i>
+                        Exploratory Data Analysis
+                    </h2>
+                    <p class="lead text-muted">Visual insights and trend analysis</p>
+                    <div class="mx-auto" style="width: 100px; height: 3px; background: var(--secondary-gradient); border-radius: 2px;"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card h-100 hover-lift float-element">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    Monthly Sales Trend
+                                </h5>
+                                <small class="text-white-50">Revenue patterns over time</small>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <img id="monthlySalesChart" src="" alt="Monthly Sales" class="img-fluid rounded shadow">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100 hover-lift float-element" style="animation-delay: 0.5s;">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-globe me-2"></i>
+                                    Top Countries by Sales
+                                </h5>
+                                <small class="text-white-50">Geographic performance analysis</small>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <img id="topCountriesChart" src="" alt="Top Countries" class="img-fluid rounded shadow">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Classification Results -->
+        <section id="ml" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="gradient-text fw-bold">
+                        <i class="fas fa-brain me-3"></i>
+                        Customer Churn Prediction
+                    </h2>
+                    <p class="lead text-muted">Machine learning models for customer retention</p>
+                    <div class="mx-auto" style="width: 100px; height: 3px; background: var(--danger-gradient); border-radius: 2px;"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Model Performance</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="metric-card">
+                                            <div class="metric-icon">
+                                                <i class="fas fa-tree"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h6>Decision Tree</h6>
+                                                <span id="dtAccuracy" class="metric-value">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="metric-card">
+                                            <div class="metric-icon">
+                                                <i class="fas fa-calculator"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h6>Naïve Bayes</h6>
+                                                <span id="nbAccuracy" class="metric-value">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Churn Statistics</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="churn-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Customers:</span>
+                                        <span id="totalCustomers" class="stat-value">-</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Churned Customers:</span>
+                                        <span id="churnCustomers" class="stat-value text-danger">-</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Churn Rate:</span>
+                                        <span id="churnRate" class="stat-value text-warning">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clustering Results -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">
+                    <i class="fas fa-users text-primary me-2"></i>
+                    Customer Segmentation
+                </h2>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Customer Segments Visualization</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <img id="clusterChart" src="" alt="Customer Clusters" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Cluster Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="clusterStats">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Association Rules -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">
+                    <i class="fas fa-link text-primary me-2"></i>
+                    Market Basket Analysis
+                </h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Top Association Rules</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="associationRules">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-graduation-cap me-2"></i>
+                DMBI Project - Data Mining & Business Intelligence
+            </p>
+            <small class="text-muted">Retail Analysis Dashboard with Machine Learning</small>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
